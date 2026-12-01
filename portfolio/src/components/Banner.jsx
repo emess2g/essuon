@@ -1,29 +1,30 @@
 import React from "react";
-import { Link } from "react-router-dom";
 
-const Banner = () => {
+export default function Banner() {
   return (
-    <div className="mt-8">
-      <div class="rounded-lg  bg-[#191615] text-card-[#212124] shadow-sm">
-        <div class="flex flex-col space-y-1.5 p-6">
-          <h3 class="text-2xl font-semibold leading-none tracking-tight">
-            Empower your Web Dev Journey
-          </h3>
-          <p class="text-sm text-[#a1a1a1]">
-            Join my page where developers getting tips, strategies, and resources that
-            would help you succeed in your web dev journey.
-          </p>
-        </div>
-        <div class="flex items-center p-6 pt-0">
-          <Link to='https://x.com/emessCodes' className="flex  xs:flex-row gap-2 w-full">
-            <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-[#1D6CE1] text-primary-foreground hover:bg-[#1D6CE1]/90 h-10 px-4 py-2 xl:w-full">
-             X(formerly Twitter) Join @emesscode
-            </button>
-          </Link>
-        </div>
+    <section className="mt-8 rounded-lg bg-[#191615] shadow-sm">
+      <div className="space-y-2 p-6">
+        <h2 className="text-xl font-semibold leading-tight text-white">Let's connect</h2>
+        <p className="text-sm leading-6 text-[#a1a1a1]">
+          Interested in technology, networking or software projects? Follow along or get in touch to exchange ideas and discuss opportunities.
+        </p>
       </div>
-    </div>
+      <div className="flex items-center gap-3 px-6 pb-6">
+        <a
+          href="https://x.com/emessCodes"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-10 items-center justify-center rounded-md bg-[#212121] px-4 text-sm font-medium text-white transition hover:bg-[#292929]"
+        >
+          Follow on X ↗
+        </a>
+        <a
+          href="mailto:essuonemma84@gmail.com"
+          className="inline-flex h-10 items-center justify-center rounded-md border border-white/15 px-4 text-sm font-medium text-white/80 transition hover:bg-white/5"
+        >
+          Send an email
+        </a>
+      </div>
+    </section>
   );
-};
-
-export default Banner;
+}
