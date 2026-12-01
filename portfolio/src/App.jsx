@@ -5,6 +5,7 @@ import Home from "./components/Home";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Projects from "./components/Projects";
+import NetDocAI from "./components/NetDocAI";
 
 function App() {
  
@@ -23,6 +24,7 @@ function App() {
               <Route path="/" element={<Home />} exact />
               <Route path="/about" element={<About />} />
               <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/netdocai" element={<NetDocAI />} />
               {/* <Route path="/blog" element={<Blog />} /> */}
               {/* <Route path="/contact" element={<Contact />} /> */}
               {/* <Route path="/getinvolve" element={<GetInvolve />} /> */}
