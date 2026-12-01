@@ -14,6 +14,16 @@ const Home = () => {
 
   const projects = [
     {
+      img: null,
+      name: "NetDocAI",
+      detail: "An AI-assisted network configuration assurance platform that turns device configurations into structured analysis, clearer documentation and evidence-led insights.",
+      area: "AI Application · Network Engineering",
+      gitSvg: null,
+      gitSource: "",
+      demoPreview: "/projects/netdocai",
+      stack: { react: "React", tl: "FastAPI", js: "Python" },
+    },
+    {
       img: rcc,
       name: "RuralCodeCamp",
       detail:
@@ -75,24 +85,6 @@ const Home = () => {
       {/* profile */}
        <Profile/>
 
-      <section className="my-10 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#18221d] via-[#111713] to-[#0f1110]">
-        <div className="grid gap-6 p-5 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3"><span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs font-medium tracking-wide text-emerald-200">FEATURED · NETWORK ENGINEERING</span><span className="text-xs text-white/45">Product engineering · SaaS</span></div>
-          <div className="grid gap-6 md:grid-cols-[1.1fr_.9fr] md:items-center">
-            <div><h2 className="text-3xl font-semibold tracking-tight text-white">NetDocAI</h2><p className="mt-3 max-w-xl text-sm leading-7 text-white/65">A network configuration assurance platform that turns device configurations into structured, evidence-led findings and clearer network documentation.</p>
-              <div className="mt-5 flex flex-wrap gap-2">{["React","FastAPI","Python","Supabase","Network Automation"].map((item)=><span key={item} className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/70">{item}</span>)}</div>
-              <Link to="/projects/netdocai" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#101512] transition hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-300">Explore the case study <span aria-hidden="true">↗</span></Link>
-            </div>
-            <div aria-label="Illustrative NetDocAI analysis interface" className="rounded-xl border border-white/10 bg-[#0b100d] p-4 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3"><div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-400"></span><span className="text-xs font-medium text-white/80">Configuration analysis</span></div><span className="text-[10px] text-white/35">NETDOCAI</span></div>
-              <div className="mt-4 grid grid-cols-3 gap-2">{[["Devices","07"],["Findings","12"],["Evidence","CDP / LLDP"]].map(([label,value])=><div key={label} className="rounded-lg bg-white/[0.04] p-3"><p className="text-[10px] text-white/40">{label}</p><p className="mt-1 text-sm font-semibold text-white">{value}</p></div>)}</div>
-              <div className="mt-3 space-y-2">{["Topology relationships","VLAN and trunk consistency","First-hop redundancy context"].map((label,index)=><div key={label} className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2.5"><span className="text-xs text-white/65">{label}</span><span className={index===0 ? "text-xs text-emerald-300" : "text-xs text-amber-200"}>{index===0 ? "Mapped" : "Review"}</span></div>)}</div>
-              <p className="mt-3 text-[10px] leading-5 text-white/30">Illustrative interface preview · example metrics, not live analysis data.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* projects */}
 
       <section className="my-8">
@@ -111,7 +103,7 @@ const Home = () => {
             return (
               <Link to={project.demoPreview} className="] xs:w-[50%] p-2 rounded-xl bg- hover:bg-[#12100E]">
                 <div className="bg-[#212121] rounded-xl p-8  w-[%]">
-                  <img src={project.img} className="" alt="Rcc project img" />
+                  {project.img ? <img src={project.img} className="" alt={project.name} /> : <div className="flex min-h-40 items-center justify-center rounded-lg bg-[#171717]"><span className="text-3xl font-semibold tracking-tight text-white/80">NetDocAI</span></div>}
                 </div>
 
                 <div className="flex flex-col gap">
@@ -120,7 +112,7 @@ const Home = () => {
                   </span>
                   <div className="flex gap-2">
                   <h1 className="text-[1.125rem] mb-1">{project.name}</h1>
-                  <Link to={project.gitSource}>{project.gitSvg}</Link>
+                  {project.gitSource && <a href={project.gitSource} target="_blank" rel="noreferrer">{project.gitSvg}</a>}
                   </div>
                   <p className="text-[#a1a1aa] mb-2 text-[.875rem]">
                     {project.detail}
