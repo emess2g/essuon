@@ -8,6 +8,16 @@ const Projects = () => {
 
     const projects = [
         {
+          img: null,
+          name: "NetDocAI",
+          detail: "An AI-assisted network configuration assurance platform that turns device configurations into structured analysis, clearer documentation and evidence-led insights.",
+          area: "AI Application · Network Engineering",
+          gitSvg: null,
+          gitSource: "",
+          demoPreview: "/projects/netdocai",
+          stack: { react: "React", tl: "FastAPI", js: "Python" },
+        },
+        {
           img: rcc,
           name: "RuralCodeCamp",
           detail:
@@ -97,10 +107,7 @@ const Projects = () => {
           <h1 className="text-white text-center  text-xl font-semibold opacity-95">Projects</h1>
         </header>
 
-        <Link to="/projects/netdocai" className="mb-5 block rounded-2xl border border-emerald-300/20 bg-gradient-to-br from-[#18221d] to-[#101411] p-5 transition hover:border-emerald-200/40 focus:outline-none focus:ring-2 focus:ring-emerald-300">
-          <div className="grid gap-5 md:grid-cols-[1fr_0.8fr] md:items-center"><div><span className="text-xs font-semibold tracking-widest text-emerald-300">FEATURED CASE STUDY</span><h2 className="mt-2 text-2xl font-semibold text-white">NetDocAI</h2><p className="mt-2 text-sm leading-6 text-white/65">Network configuration assurance and documentation, built around topology-aware analysis and evidence-led findings.</p><div className="mt-4 flex flex-wrap gap-2">{["React","FastAPI","Python","Supabase"].map((tag)=><span key={tag} className="rounded-md bg-white/10 px-2.5 py-1 text-xs text-white/70">{tag}</span>)}</div><span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-200">Read project article <span aria-hidden="true">→</span></span></div>
-            <div className="rounded-xl border border-white/10 bg-[#0b100d] p-4"><div className="mb-3 flex items-center justify-between"><span className="text-xs text-white/75">Network overview</span><span className="text-[10px] text-emerald-300">ANALYSIS VIEW</span></div><div className="grid grid-cols-3 gap-2">{[["Devices","07"],["Protocols","2"],["Evidence","Linked"]].map(([k,v])=><div key={k} className="rounded-lg bg-white/5 p-2"><p className="text-[10px] text-white/40">{k}</p><p className="mt-1 text-sm text-white">{v}</p></div>)}</div><div className="mt-3 space-y-2">{["CDP / LLDP topology","VLAN membership","HSRP context"].map((x)=><div key={x} className="rounded-md border border-white/10 px-3 py-2 text-xs text-white/65"><span className="mr-2 text-emerald-300">●</span>{x}</div>)}</div><p className="mt-2 text-[10px] text-white/30">Illustrative preview, not live device data.</p></div></div></Link>
-        <div to="" className=" grid place-items-center  xl:grid-rows-2 gap-6 relative">
+                <div to="" className=" grid place-items-center  xl:grid-rows-2 gap-6 relative">
           {projects.map((project, i) => {
             return (
               <Link to={project.demoPreview} className="xl:flex items-center w-[%] p-2 gap-4 rounded-xl bg- hover:bg-[#12100E]">
@@ -112,7 +119,7 @@ const Projects = () => {
                   </span>
                   <div className="flex gap-2 text-center">
                   <h1 className="text-[1.125rem] mb-1">{project.name}</h1>
-                  <Link to={project.gitSource}>{project.gitSvg}</Link>
+                  {project.gitSource && <a href={project.gitSource} target="_blank" rel="noreferrer">{project.gitSvg}</a>}
                   </div>
                   <p className="text-[#a1a1aa] xl:text-start text-center mb-2 text-[.85rem]">
                     {project.detail}
@@ -121,7 +128,7 @@ const Projects = () => {
                 </div>
 
                 <div className="bg-[#212121] flex items-center flex-col gap-4 rounded-xl p-4  w-[%]">
-                  <img src={project.img} className="" alt="Rcc project img" />
+                  {project.img ? <img src={project.img} className="" alt={project.name} /> : <div className="flex min-h-40 w-full items-center justify-center rounded-lg bg-[#171717]"><span className="text-3xl font-semibold tracking-tight text-white/80">NetDocAI</span></div>}
                   <div className="mt-auto  p-0 flex flex-col ">
                     <ul className="flex gap-1 flex-wrap">
                       <div
