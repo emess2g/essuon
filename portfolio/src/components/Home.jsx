@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import About from "./About";
 import rcc from "../assets/rcc-project.png";
 import amazon from "../assets/amazon-project.png";
+import netdocaiPreview from "../assets/netdocai-project-preview.jpg";
 
 import Stack from "./Stack";
 import Profile from "./Profile";
@@ -14,7 +15,7 @@ const Home = () => {
 
   const projects = [
     {
-      img: null,
+      img: netdocaiPreview,
       name: "NetDocAI",
       detail: "An AI-assisted network configuration assurance platform that turns device configurations into structured analysis, clearer documentation and evidence-led insights.",
       area: "AI Application · Network Engineering",
@@ -102,8 +103,8 @@ const Home = () => {
           {projects.map((project, i) => {
             return (
               <Link to={project.demoPreview} className="] xs:w-[50%] p-2 rounded-xl bg- hover:bg-[#12100E]">
-                <div className="bg-[#212121] rounded-xl p-8  w-[%]">
-                  {project.img ? <img src={project.img} className="" alt={project.name} /> : <div className="flex min-h-40 items-center justify-center rounded-lg bg-[#171717]"><span className="text-3xl font-semibold tracking-tight text-white/80">NetDocAI</span></div>}
+                <div className="bg-[#212121] rounded-xl p-3 w-full">
+                  {project.img ? <img src={project.img} className="w-full aspect-[4/5] object-cover object-top rounded-lg" alt={`${project.name} project preview`} /> : null}
                 </div>
 
                 <div className="flex flex-col gap">
