@@ -75,20 +75,23 @@ const Home = () => {
       {/* profile */}
        <Profile/>
 
-      <section className="my-10 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#18221d] via-[#111713] to-[#0f1110]">
-        <div className="grid gap-6 p-5 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3"><span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs font-medium tracking-wide text-emerald-200">FEATURED · NETWORK ENGINEERING</span><span className="text-xs text-white/45">Product engineering · SaaS</span></div>
-          <div className="grid gap-6 md:grid-cols-[1.1fr_.9fr] md:items-center">
-            <div><h2 className="text-3xl font-semibold tracking-tight text-white">NetDocAI</h2><p className="mt-3 max-w-xl text-sm leading-7 text-white/65">A network configuration assurance platform that turns device configurations into structured, evidence-led findings and clearer network documentation.</p>
-              <div className="mt-5 flex flex-wrap gap-2">{["React","FastAPI","Python","Supabase","Network Automation"].map((item)=><span key={item} className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/70">{item}</span>)}</div>
-              <Link to="/projects/netdocai" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#101512] transition hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-300">Explore the case study <span aria-hidden="true">↗</span></Link>
-            </div>
-            <div aria-label="Illustrative NetDocAI analysis interface" className="rounded-xl border border-white/10 bg-[#0b100d] p-4 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3"><div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-400"></span><span className="text-xs font-medium text-white/80">Configuration analysis</span></div><span className="text-[10px] text-white/35">NETDOCAI</span></div>
-              <div className="mt-4 grid grid-cols-3 gap-2">{[["Devices","07"],["Findings","12"],["Evidence","CDP / LLDP"]].map(([label,value])=><div key={label} className="rounded-lg bg-white/[0.04] p-3"><p className="text-[10px] text-white/40">{label}</p><p className="mt-1 text-sm font-semibold text-white">{value}</p></div>)}</div>
-              <div className="mt-3 space-y-2">{["Topology relationships","VLAN and trunk consistency","First-hop redundancy context"].map((label,index)=><div key={label} className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2.5"><span className="text-xs text-white/65">{label}</span><span className={index===0 ? "text-xs text-emerald-300" : "text-xs text-amber-200"}>{index===0 ? "Mapped" : "Review"}</span></div>)}</div>
-              <p className="mt-3 text-[10px] leading-5 text-white/30">Illustrative interface preview · example metrics, not live analysis data.</p>
-            </div>
+      <section className="my-10 rounded-xl border border-white/10 bg-[#151515] p-5 sm:p-6">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <span className="rounded-md border border-white/10 bg-[#212121] px-3 py-1 text-xs font-medium tracking-wide text-white/75">FEATURED PROJECT</span>
+          <span className="text-xs text-[#a1a1aa]">AI-powered application · Full-stack development</span>
+        </div>
+        <div className="grid gap-6 md:grid-cols-[1.1fr_.9fr] md:items-center">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight text-white">NetDocAI</h2>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-[#a1a1aa]">An AI-assisted network analysis platform that helps turn complex device configurations into structured insights, clearer documentation and evidence-based findings.</p>
+            <div className="mt-5 flex flex-wrap gap-2">{["AI-assisted analysis","React","Python","FastAPI","Supabase"].map((item)=><span key={item} className="rounded-md border border-white/10 bg-[#212121] px-2.5 py-1 text-xs text-white/75">{item}</span>)}</div>
+            <Link to="/projects/netdocai" className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#212121] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1A58B7] focus:outline-none focus:ring-2 focus:ring-ring">Explore project <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div aria-label="Concept preview of an AI-assisted network analysis interface" className="rounded-xl border border-white/10 bg-[#0B0A09] p-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3"><div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-blue-400"></span><span className="text-xs font-medium text-white/80">AI network insights</span></div><span className="text-[10px] text-white/40">CONCEPT PREVIEW</span></div>
+            <div className="mt-4 rounded-lg border border-white/10 bg-[#151515] p-3"><p className="text-[10px] uppercase tracking-wide text-[#a1a1aa]">Analysis overview</p><p className="mt-2 text-sm font-medium text-white">Configuration intelligence</p><p className="mt-1 text-xs leading-5 text-[#a1a1aa]">Organising device data, relationships and configuration checks into a clearer view.</p></div>
+            <div className="mt-3 space-y-2">{["Configuration understanding","Network relationship mapping","Evidence-based recommendations"].map((label)=><div key={label} className="flex items-center gap-2 rounded-md border border-white/10 bg-[#151515] px-3 py-2.5"><span className="text-xs text-blue-300">✦</span><span className="text-xs text-white/70">{label}</span></div>)}</div>
+            <p className="mt-3 text-[10px] leading-5 text-white/35">Conceptual illustration · not a live analysis result.</p>
           </div>
         </div>
       </section>
