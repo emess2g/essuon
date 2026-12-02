@@ -1,4 +1,5 @@
 import React from "react";
+import Reveal from "./Reveal";
 
 const skills = [
   ["Networking", "TCP/IP, OSI model, IPv4/IPv6, subnetting, switching, VLANs, inter-VLAN routing, STP, EtherChannel, static routing, OSPF and WLAN."],
@@ -66,26 +67,26 @@ export default function Resume() {
         </p>
       </header>
 
-      <section className="mt-6">
+      <Reveal><section className="mt-6">
         <h3 className="border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-wider print:border-slate-300">Professional Profile</h3>
         <p className="mt-3 text-sm leading-7 text-white/75 print:text-slate-800">Aspiring IT support and network support professional with practical experience gained through Cisco Packet Tracer and GNS3 labs. Familiar with TCP/IP, IPv4/IPv6 addressing, subnetting, VLANs, inter-VLAN routing, static routing, OSPF, DHCP, WLAN configuration and Layer 2/Layer 3 troubleshooting. Also trained in software development and frontend technologies. Currently preparing for the Cisco CCNA certification and seeking an entry-level opportunity to support users, troubleshoot technical issues and develop within an IT team.</p>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-6">
+      <Reveal><section className="mt-6">
         <h3 className="border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-wider print:border-slate-300">Core Competencies</h3>
         <ul className="mt-3 grid gap-2 text-sm text-white/75 sm:grid-cols-2 print:text-slate-800">
           {["IT support and technical troubleshooting", "Network configuration and administration", "TCP/IP, IPv4/IPv6 and subnetting", "Switching, VLANs and inter-VLAN routing", "Static routing and OSPF fundamentals", "DHCP, DNS, NAT and ACL fundamentals", "WLAN configuration and connectivity", "Windows and basic Linux administration", "Network fault isolation and documentation"].map((item) => <li key={item}>• {item}</li>)}
         </ul>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-6">
+      <Reveal><section className="mt-6">
         <h3 className="border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-wider print:border-slate-300">Technical Skills</h3>
         <div className="mt-3 space-y-3 text-sm leading-6 text-white/75 print:text-slate-800">
           {skills.map(([name, detail]) => <p key={name}><strong className="text-white print:text-slate-900">{name}:</strong> {detail}</p>)}
         </div>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-6">
+      <Reveal><section className="mt-6">
         <h3 className="border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-wider print:border-slate-300">Technical Projects</h3>
         <div className="mt-3 space-y-5">
           {projects.map((project) => (
@@ -96,26 +97,26 @@ export default function Resume() {
             </article>
           ))}
         </div>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-6">
+      <Reveal><section className="mt-6">
         <h3 className="border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-wider print:border-slate-300">Education & Training</h3>
         <ul className="mt-3 space-y-2 text-sm text-white/75 print:text-slate-800">
           <li><strong className="text-white print:text-slate-900">Central Code Coast</strong> — Software Development / Web Technologies | Jan 2023 – Feb 2024</li>
           <li><strong className="text-white print:text-slate-900">Meta Front-End Development | Coursera</strong> — Front-End Development | Apr 2023 – Jul 2023</li>
           <li><strong className="text-white print:text-slate-900">Aggrey Memorial Senior High School</strong> — Secondary Education / WASSCE | Sep 2017 – May 2020</li>
         </ul>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-6">
+      <Reveal><section className="mt-6">
         <h3 className="border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-wider print:border-slate-300">Certification</h3>
         <p className="mt-3 text-sm text-white/75 print:text-slate-800"><strong className="text-white print:text-slate-900">Cisco Certified Network Associate (CCNA) — In Progress</strong> | Currently preparing for the certification examination.</p>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-6">
+      <Reveal><section className="mt-6">
         <h3 className="border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-wider print:border-slate-300">Professional Strengths</h3>
         <p className="mt-3 text-sm leading-6 text-white/75 print:text-slate-800">Analytical problem-solving · Clear communication · Adaptability · Team collaboration · Attention to detail · Continuous learning</p>
-      </section>
+      </section></Reveal>
     </main>
   );
 }
