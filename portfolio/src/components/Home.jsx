@@ -4,6 +4,8 @@ import About from "./About";
 import Stack from "./Stack";
 import Profile from "./Profile";
 import Banner from "./Banner";
+import Reveal from "./Reveal";
+import { motion } from "framer-motion";
 import rcc from "../assets/rcc-project.png";
 import amazon from "../assets/amazon-project.png";
 import forever from "../assets/forever.png";
@@ -17,7 +19,7 @@ const projects = [
   { name: "AmazonClone", category: "Software", area: "Frontend Development", detail: "A vanilla JavaScript project exploring DOM manipulation, browser storage and shipping-date interactions.", stack: ["JavaScript", "CSS", "HTML"], href: "https://emessamazon.netlify.app", img: amazon }
 ];
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, index }) {
   const preview = project.img ? (
     <img src={project.img} alt={`${project.name} project preview`} loading="lazy" className="aspect-[16/9] w-full rounded-lg object-cover object-top" />
   ) : (
@@ -39,7 +41,13 @@ function ProjectCard({ project }) {
     </>
   );
   const className = "block rounded-xl p-2 transition hover:bg-[#12100E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50";
-  return project.href.startsWith("/") ? <Link to={project.href} className={className}>{content}</Link> : <a href={project.href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>;
+  return (
+    <Reveal className="h-full" delay={(index % 2) * 0.06}>
+      <motion.div whileHover={{ y: -3 }} transition={{ duration: 0.2, ease: "easeOut" }} className="h-full">
+        {project.href.startsWith("/") ? <Link to={project.href} className={className}>{content}</Link> : <a href={project.href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>}
+      </motion.div>
+    </Reveal>
+  );
 }
 
 export default function Home() {
@@ -48,20 +56,22 @@ export default function Home() {
 
   return (
     <div>
-      <Profile />
+      <Reveal><Profile /></Reveal>
       <section id="selected-projects" className="my-10 scroll-mt-6">
-        <header className="mb-5 flex items-center justify-between gap-3">
-          <div><p className="text-xs uppercase tracking-[0.16em] text-white/40">Selected work</p><h2 className="mt-1 text-xl font-semibold text-white">Projects</h2></div>
-          <Link to="/projects" className="rounded-md bg-[#212121] px-3 py-2 text-sm text-[#a1a1aa] transition hover:bg-[#292929] hover:text-white">View all →</Link>
-        </header>
-        <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
-          {["All", "Networking", "Software"].map((item) => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={`rounded-md border px-3 py-2 text-sm transition ${filter === item ? "border-white/25 bg-[#292929] text-white" : "border-white/10 text-white/55 hover:text-white"}`}>{item}</button>)}
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2">{visibleProjects.map((project) => <ProjectCard key={project.name} project={project} />)}</div>
+        <Reveal>
+          <header className="mb-5 flex items-center justify-between gap-3">
+            <div><p className="text-xs uppercase tracking-[0.16em] text-white/40">Selected work</p><h2 className="mt-1 text-xl font-semibold text-white">Projects</h2></div>
+            <Link to="/projects" className="rounded-md bg-[#212121] px-3 py-2 text-sm text-[#a1a1aa] transition hover:bg-[#292929] hover:text-white">View all →</Link>
+          </header>
+          <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            {["All", "Networking", "Software"].map((item) => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={`rounded-md border px-3 py-2 text-sm transition ${filter === item ? "border-white/25 bg-[#292929] text-white" : "border-white/10 text-white/55 hover:text-white"}`}>{item}</button>)}
+          </div>
+        </Reveal>
+        <div className="grid gap-6 sm:grid-cols-2">{visibleProjects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} />)}</div>
       </section>
-      <Stack />
-      <About />
-      <Banner />
+      <Reveal><Stack /></Reveal>
+      <Reveal><About /></Reveal>
+      <Reveal><Banner /></Reveal>
     </div>
   );
 }
