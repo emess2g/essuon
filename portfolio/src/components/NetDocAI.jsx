@@ -6,7 +6,7 @@ const Section = ({ number, title, children }) => (
   <Reveal><section className="mt-10">
     <div className="mb-3 flex items-center gap-3"><span className="font-mono text-xs text-white/40">{number}</span><h2 className="text-xl font-semibold text-white">{title}</h2></div>
     <div className="space-y-4 text-sm leading-7 text-white/65">{children}</div>
-  </section>
+  </section></Reveal>
 );
 
 const NetDocAI = () => (
