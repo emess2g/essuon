@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Reveal from "./Reveal";
 
-const Section=({number,title,children})=><section className="mt-9"><div className="mb-3 flex items-center gap-3"><span className="font-mono text-xs text-white/35">{number}</span><h2 className="text-xl font-semibold text-white">{title}</h2></div><div className="space-y-3 text-sm leading-7 text-white/65">{children}</div></section>;
+const Section=({number,title,children})=><Reveal><section className="mt-9"><div className="mb-3 flex items-center gap-3"><span className="font-mono text-xs text-white/35">{number}</span><h2 className="text-xl font-semibold text-white">{title}</h2></div><div className="space-y-3 text-sm leading-7 text-white/65">{children}</div></section></Reveal>;
 
 export default function EnterpriseNetworkSimulation(){
  return <article className="mx-auto max-w-3xl px-1 pb-16 pt-5">
