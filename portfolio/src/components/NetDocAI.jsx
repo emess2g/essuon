@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Reveal from "./Reveal";
 
 const Section = ({ number, title, children }) => (
   <section className="mt-10">
