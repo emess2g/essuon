@@ -1,56 +1,26 @@
 import React from "react";
 
-const inputClass = "w-full border-0 border-b border-white/15 bg-transparent px-0 py-3 text-sm text-white/90 placeholder:text-white/40 focus:border-[#1A58B8] focus:outline-none";
-
 export default function About() {
   return (
-    <section className="mt-8 flex flex-col gap-5">
+    <main className="mt-8">
       <header>
-        <h1 className="text-xl font-semibold text-white">About</h1>
-        <div className="mt-4 space-y-3 text-sm leading-7 text-[#a1a1a1]">
-          <p>
-            I enjoy exploring how technology can solve practical problems, from designing and understanding computer networks to building useful web applications.
-          </p>
-          <p>
-            My interests include network infrastructure, software development, backend systems and continuous technical learning. I value clear documentation, thoughtful problem-solving and learning by building and testing.
-          </p>
-          <p>
-            This portfolio brings together selected projects, experiments and learning work. Feel free to get in touch about opportunities, collaboration or technology.
-          </p>
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">A little about me</p>
+        <h1 className="mt-2 text-2xl font-semibold text-white">About</h1>
+        <div className="mt-5 space-y-4 text-sm leading-7 text-[#a1a1a1]">
+          <p>I enjoy exploring how technology solves practical problems, particularly through network infrastructure and software development. I learn by building, testing, documenting and improving real projects.</p>
+          <p>My networking work includes Cisco Packet Tracer labs, enterprise network design, routing, switching, segmentation and troubleshooting. On the software side, I work with JavaScript, React and Python-based backend technologies.</p>
+          <p>This portfolio brings together selected projects and the engineering decisions behind them. I value clear documentation, reliable implementation and being honest about what has—and has not—been tested.</p>
         </div>
       </header>
-
-      <div className="mt-3">
-        <h2 className="mb-4 text-lg font-semibold text-white">Get in touch</h2>
-        <form
-          action="https://formbase.dev/s/dBB2b3ZULGWVSV8"
-          method="POST"
-          className="flex w-full flex-col gap-5"
-        >
-          <label className="flex flex-col gap-1.5 text-sm text-[#a1a1a1]">
-            Name
-            <input className={inputClass} type="text" name="name" autoComplete="name" placeholder="Your name" required />
-          </label>
-          <label className="flex flex-col gap-1.5 text-sm text-[#a1a1a1]">
-            Email
-            <input className={inputClass} type="email" name="email" autoComplete="email" placeholder="you@example.com" required />
-          </label>
-          <label className="flex flex-col gap-1.5 text-sm text-[#a1a1a1]">
-            Subject
-            <input className={inputClass} type="text" name="subject" placeholder="How can I help?" required />
-          </label>
-          <label className="flex flex-col gap-1.5 text-sm text-[#a1a1a1]">
-            Message
-            <textarea className={inputClass + " min-h-32 resize-y"} name="message" placeholder="Write your message..." required />
-          </label>
-          <button
-            className="mt-1 inline-flex h-10 w-full items-center justify-center rounded-md bg-[#212121] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#292929] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A58B8]"
-            type="submit"
-          >
-            Send Message
-          </button>
-        </form>
+      <div className="mt-8 rounded-xl border border-white/10 bg-white/[0.03] p-5">
+        <h2 className="text-lg font-semibold text-white">What I focus on</h2>
+        <ul className="mt-4 space-y-3 text-sm leading-6 text-white/65">
+          <li><strong className="text-white/85">Network engineering:</strong> network design, routing, switching, security and troubleshooting.</li>
+          <li><strong className="text-white/85">Software development:</strong> practical web applications, APIs and backend workflows.</li>
+          <li><strong className="text-white/85">Technical growth:</strong> hands-on labs, documentation and continuous learning.</li>
+        </ul>
       </div>
-    </section>
+      <p className="mt-7 text-sm text-white/65">Interested in working together? <a href="/contact" className="text-white underline underline-offset-4 hover:text-white/75">Get in touch.</a></p>
+    </main>
   );
 }
